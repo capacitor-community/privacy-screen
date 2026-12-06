@@ -17,8 +17,11 @@ public class PrivacyScreenPlugin: CAPPlugin, CAPBridgedPlugin {
 
     override public func load() {
         let config = getPrivacyScreenConfig()
-        self.implementation = PrivacyScreen(plugin: self, config: config, window: UIApplication.shared.delegate?.window as? UIWindow)
+        self.implementation = PrivacyScreen(plugin: self, config: config)
 
+        // The web view has no window yet when the plugin is loaded.
+        NotificationCenter.default.addObserver(self, selector: #selector(self.handleViewDidAppearNotification),
+                                               name: .capacitorViewDidAppear, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(self.handleDidBecomeActiveNotification),
                                                name: UIApplication.didBecomeActiveNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(self.handleWillResignActiveNotification),
@@ -45,6 +48,10 @@ public class PrivacyScreenPlugin: CAPPlugin, CAPBridgedPlugin {
         implementation?.disable(completion: {
             call.resolve()
         })
+    }
+
+    @objc private func handleViewDidAppearNotification() {
+        implementation?.configurePreventionScreenshot()
     }
 
     @objc private func handleWillResignActiveNotification() {

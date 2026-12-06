@@ -7,10 +7,9 @@ import UIKit
     private let config: PrivacyScreenConfig
     private let privacyViewController: UIViewController
     private var isEnabled = false
-    private var window: UIWindow?
     private var screenPrevent = UITextField()
 
-    init(plugin: PrivacyScreenPlugin, config: PrivacyScreenConfig, window: UIWindow?) {
+    init(plugin: PrivacyScreenPlugin, config: PrivacyScreenConfig) {
         self.plugin = plugin
         self.config = config
         self.privacyViewController = PrivacyScreen.createPrivacyViewController(config: config)
@@ -19,27 +18,22 @@ import UIKit
         if config.enable {
             self.enable(completion: nil)
         }
-
-        self.window = window
-        let preventScreenshots = config.preventScreenshots ?? true
-        if preventScreenshots {
-            configurePreventionScreenshot()
-        }
     }
 
     public func configurePreventionScreenshot() {
-        guard let mainWindow = window else { return }
+        let isAttached = screenPrevent.layer.superlayer != nil
+        guard config.preventScreenshots ?? true, !isAttached,
+              let mainWindow = plugin.bridge?.webView?.window,
+              let windowSuperlayer = mainWindow.layer.superlayer else { return }
 
-        if !mainWindow.subviews.contains(screenPrevent) {
-            mainWindow.addSubview(screenPrevent)
-            screenPrevent.centerYAnchor.constraint(equalTo: mainWindow.centerYAnchor).isActive = true
-            screenPrevent.centerXAnchor.constraint(equalTo: mainWindow.centerXAnchor).isActive = true
-            mainWindow.layer.superlayer?.addSublayer(screenPrevent.layer)
-            if #available(iOS 17.0, *) {
-                screenPrevent.layer.sublayers?.last?.addSublayer(mainWindow.layer)
-            } else {
-                screenPrevent.layer.sublayers?.first?.addSublayer(mainWindow.layer)
-            }
+        mainWindow.addSubview(screenPrevent)
+        screenPrevent.centerYAnchor.constraint(equalTo: mainWindow.centerYAnchor).isActive = true
+        screenPrevent.centerXAnchor.constraint(equalTo: mainWindow.centerXAnchor).isActive = true
+        windowSuperlayer.addSublayer(screenPrevent.layer)
+        if #available(iOS 17.0, *) {
+            screenPrevent.layer.sublayers?.last?.addSublayer(mainWindow.layer)
+        } else {
+            screenPrevent.layer.sublayers?.first?.addSublayer(mainWindow.layer)
         }
     }
 
