@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [9.0.0](https://github.com/capacitor-community/privacy-screen/compare/v8.0.0...v9.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* update to Capacitor 9 ([#123](https://github.com/capacitor-community/privacy-screen/issues/123))
+
+### Features
+
+* update to Capacitor 9 ([#123](https://github.com/capacitor-community/privacy-screen/issues/123)) ([4767107](https://github.com/capacitor-community/privacy-screen/commit/47671074ae320f19cd195064e24c323bcbd45c26))
+
+
+### Bug Fixes
+
+* **ios:** set up the screenshot prevention when the web view has a window ([#125](https://github.com/capacitor-community/privacy-screen/issues/125)) ([ca3a72f](https://github.com/capacitor-community/privacy-screen/commit/ca3a72f2d1e1037a81e3cc4c67fe624ec5a93aab))
+
 ## [8.0.0](https://github.com/capacitor-community/privacy-screen/compare/v6.1.0...v8.0.0) (2026-04-28)
 
 
